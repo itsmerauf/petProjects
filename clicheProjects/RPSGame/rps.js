@@ -11,13 +11,14 @@
   
   let playersScore = 0;
   let computersScore = 0;
+  let round = null;
 
-// ---- Name Changer ---- //
+  // ---- Name Changer ---- //
   function nameChanger() { 
   const nameOnTheCoverPage = document.querySelector(".welcomeTxt");
   const playersName = document.querySelector(".player");
-    
-  let changePlayerName = prompt("What's your name?", 'Player');
+  
+  const changePlayerName = prompt("What's your name?", 'Player');
     
   if (changePlayerName === null || changePlayerName.trim() === "") {
     return;
@@ -29,7 +30,20 @@
   };
 
   let namePicker = nameChanger();
+  
+  // ---- Set the Round ---- //
+  function setRound() {
+    const askForRound = +prompt("How many rounds do you want to play?", '3');
+    
+    if (askForRound === null || askForRound === undefined) {
+      round = 3;
+    } else {
+      round = askForRound;
+    }
+    return round;
+  }
 
+  setRound();
   // ---- Cover Page Toggler ---- //
   function coverPageToggle() {
   const gameCover = document.querySelector(".coverPage");
@@ -37,6 +51,12 @@
   
   playBtn.addEventListener("click", () => {
     gameCover.classList.add("hidden");
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      gameCover.classList.add("hidden");
+    }
   });
   };
   
@@ -118,6 +138,39 @@
               && playersChoice.textContent === gameObjects[1]) {
       computersScore++;
       computerScore.textContent = computersScore;
+    }
+
+    if (playersScore === round) {
+      resultMsg.textContent = `${namePicker[0].toUpperCase() + namePicker.slice(1)} wins the game!`;
+      confetti({
+        position: { x: 0, y: 100 },
+        count: 1500,
+        size: 1.5,
+        velocity: 500,
+        fade: false,
+        color: ["#9b06ff", "#06ffb3", "#ff06b5", "#ffb306", "#06b3ff"]
+      });
+      setTimeout(() => {
+        playersScore = 0;
+        computersScore = 0;
+        playerScore.textContent = playersScore;
+        computerScore.textContent = computersScore;
+        playersChoice.textContent = "";
+        computersChoice.textContent = "";
+        resultMsg.textContent = "";
+      }, 3000);
+      
+    } else if (computersScore === round) {
+      resultMsg.textContent = "Computer wins the game!";
+      setTimeout(() => {
+        playersScore = 0;
+        computersScore = 0;
+        playerScore.textContent = playersScore;
+        computerScore.textContent = computersScore;
+        playersChoice.textContent = "";
+        computersChoice.textContent = "";
+        resultMsg.textContent = "";
+      }, 3000);
     }
   }
   
