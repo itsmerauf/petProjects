@@ -12,36 +12,29 @@
   let playersScore = 0;
   let computersScore = 0;
   let round = null;
+  let gameOver = false;
 
   // ---- Name Changer ---- //
-  function nameChanger() { 
+ function nameChanger() {
   const nameOnTheCoverPage = document.querySelector(".welcomeTxt");
   const playersName = document.querySelector(".player");
-  
-  const changePlayerName = prompt("What's your name?", 'Player');
-    
-  if (changePlayerName === null || changePlayerName.trim() === "") {
-    return;
-  } else {
-    nameOnTheCoverPage.textContent = `Welcome ${changePlayerName[0].toUpperCase() + changePlayerName.slice(1)} !`;
-    playersName.textContent = changePlayerName[0].toUpperCase() + changePlayerName.slice(1)
-  }
-    return changePlayerName;
-  };
+
+  const input = prompt("What's your name?", "Player");
+  const name = input && input.trim() ? input.trim() : "Player";
+  const formatted = name[0].toUpperCase() + name.slice(1);
+
+  nameOnTheCoverPage.textContent = `Welcome ${formatted}!`;
+  playersName.textContent = formatted;
+  return formatted;
+}
 
   let namePicker = nameChanger();
   
   // ---- Set the Round ---- //
   function setRound() {
-    const askForRound = +prompt("How many rounds do you want to play?", '3');
-    
-    if (askForRound === null || askForRound === undefined) {
-      round = 3;
-    } else {
-      round = askForRound;
-    }
-    return round;
-  }
+  const n = parseInt(prompt("How many rounds do you want to play?", "3"), 10);
+  round = Number.isInteger(n) && n > 0 ? n : 3;
+}
 
   setRound();
   // ---- Cover Page Toggler ---- //
@@ -79,7 +72,7 @@
     scissorsBtn.addEventListener("click", () => {
       playersChoice.textContent = gameObjects[2];
       computerChose();
-      determineWinner()
+      determineWinner();
     })
 
     return playersChoice;
@@ -150,6 +143,12 @@
         fade: false,
         color: ["#9b06ff", "#06ffb3", "#ff06b5", "#ffb306", "#06b3ff"]
       });
+
+      gameOver = true;
+      rockBtn.disabled = true;
+      paperBtn.disabled = true;
+      scissorsBtn.disabled = true;
+
       setTimeout(() => {
         playersScore = 0;
         computersScore = 0;
@@ -158,10 +157,21 @@
         playersChoice.textContent = "";
         computersChoice.textContent = "";
         resultMsg.textContent = "";
-      }, 3000);
+        rockBtn.disabled = false;
+        paperBtn.disabled = false;
+        scissorsBtn.disabled = false;
+        gameOver = false;
+      }, 3000);      
       
     } else if (computersScore === round) {
       resultMsg.textContent = "Computer wins the game!";
+      
+      gameOver = true;
+      
+      rockBtn.disabled = true;
+      paperBtn.disabled = true;
+      scissorsBtn.disabled = true;
+
       setTimeout(() => {
         playersScore = 0;
         computersScore = 0;
@@ -170,7 +180,11 @@
         playersChoice.textContent = "";
         computersChoice.textContent = "";
         resultMsg.textContent = "";
-      }, 3000);
+        rockBtn.disabled = false;
+        paperBtn.disabled = false;
+        scissorsBtn.disabled = false;
+        gameOver = false;
+      }, 3000); 
     }
   }
   
