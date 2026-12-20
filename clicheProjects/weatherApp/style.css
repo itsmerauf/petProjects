@@ -1,0 +1,411 @@
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light;
+
+  --background: #f3ebdd;
+  --surface: #faf6ed;
+  --surface-hover: #f0e7d8;
+
+  --text-primary: #45382d;
+  --text-secondary: #8c7b68;
+
+  --accent: #b66a48;
+  --accent-hover: #985438;
+
+  --olive: #85865b;
+
+  --border: #d8c8ae;
+
+  --radius: 12px;
+  --transition: 0.25s ease;
+}
+
+body {
+  min-height: 100vh;
+  padding: 85px 20px 50px;
+
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--text-primary);
+
+  background-color: var(--background);
+
+  background-image:
+    radial-gradient(
+      ellipse at 15% 20%,
+      rgba(190, 157, 111, 0.13),
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 85% 80%,
+      rgba(166, 111, 76, 0.09),
+      transparent 50%
+    );
+}
+
+/* =========================
+   TEMPERATURE SWITCH
+========================= */
+
+.switchBtn {
+  position: fixed;
+  top: 22px;
+  right: 25px;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 7px 13px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+
+  box-shadow: 0 3px 10px rgba(85, 62, 39, 0.08);
+}
+
+.switchBtn p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-weight: bold;
+}
+
+#celsius {
+  color: var(--accent);
+}
+
+#celToFahr {
+  width: 29px;
+  height: 29px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border: 1px solid var(--border);
+  border-radius: 50%;
+
+  background: #eee3d1;
+  color: var(--accent);
+
+  font-size: 17px;
+  cursor: pointer;
+
+  transition: var(--transition);
+}
+
+#celToFahr:hover {
+  background: var(--accent);
+  color: #fff8ec;
+  transform: rotate(180deg);
+}
+
+#celToFahr:active {
+  transform: scale(0.95);
+}
+
+/* =========================
+   HEADING
+========================= */
+
+h1 {
+  margin: 15px 0 38px;
+
+  text-align: center;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(30px, 5vw, 46px);
+  font-weight: normal;
+  letter-spacing: -1px;
+
+  color: var(--text-primary);
+}
+
+h1::after {
+  content: "";
+  display: block;
+
+  width: 65px;
+  height: 2px;
+
+  margin: 13px auto 0;
+
+  background: var(--accent);
+  opacity: 0.7;
+}
+
+/* =========================
+   SEARCH BAR
+========================= */
+
+.searchBarGroup {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+
+  width: min(100%, 550px);
+  margin: 0 auto 40px;
+
+  gap: 8px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+
+  padding: 13px 17px;
+
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--text-primary);
+
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+  border-radius: 8px;
+
+  outline: none;
+
+  box-shadow: inset 0 1px 3px rgba(85, 62, 39, 0.04);
+
+  transition: var(--transition);
+}
+
+input::placeholder {
+  color: #a99a86;
+}
+
+input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(182, 106, 72, 0.12);
+}
+
+input:focus::placeholder {
+  color: transparent;
+}
+
+#submitSearch {
+  padding: 0 23px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+
+  background: var(--accent);
+  color: #fff8ed;
+
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: var(--transition);
+}
+
+#submitSearch:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+
+  box-shadow: 0 4px 12px rgba(152, 84, 56, 0.15);
+}
+
+#submitSearch:active {
+  transform: scale(0.97);
+}
+
+/* =========================
+   WEATHER TABLE
+========================= */
+
+table {
+  width: min(1100px, 100%);
+
+  margin: 0 auto;
+
+  border-collapse: separate;
+  border-spacing: 0;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  background: var(--surface);
+
+  box-shadow:
+    0 8px 25px rgba(85, 62, 39, 0.07),
+    0 2px 5px rgba(85, 62, 39, 0.03);
+
+  overflow: hidden;
+}
+
+caption {
+  padding: 18px 15px;
+
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 0.3px;
+
+  color: var(--text-primary);
+
+  background: #eee4d3;
+
+  border-bottom: 1px solid var(--border);
+}
+
+thead {
+  background: #f3ecdf;
+}
+
+th {
+  color: var(--accent);
+
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+
+  letter-spacing: 1px;
+  text-transform: uppercase;
+
+  white-space: nowrap;
+}
+
+th,
+td {
+  padding: 17px 20px;
+
+  text-align: center;
+  vertical-align: middle;
+
+  border: none;
+  border-bottom: 1px solid #e8dece;
+}
+
+td {
+  color: var(--text-primary);
+  font-size: 15px;
+}
+
+tbody tr {
+  transition: background var(--transition);
+}
+
+tbody tr:hover {
+  background: var(--surface-hover);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 768px) {
+  body {
+    padding: 85px 15px 35px;
+  }
+
+  h1 {
+    margin-bottom: 30px;
+  }
+
+  .searchBarGroup {
+    margin-bottom: 30px;
+  }
+
+  table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+
+    white-space: nowrap;
+  }
+
+  th,
+  td {
+    padding: 14px 16px;
+  }
+
+  caption {
+    position: sticky;
+    left: 0;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 80px 12px 25px;
+  }
+
+  .switchBtn {
+    top: 15px;
+    right: 15px;
+  }
+
+  h1 {
+    font-size: 30px;
+    margin-bottom: 25px;
+  }
+
+  .searchBarGroup {
+    gap: 6px;
+    margin-bottom: 25px;
+  }
+
+  input {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  #submitSearch {
+    padding: 0 17px;
+    font-size: 14px;
+  }
+
+  caption {
+    font-size: 18px;
+    padding: 15px 10px;
+  }
+
+  th {
+    font-size: 11px;
+  }
+
+  th,
+  td {
+    padding: 13px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

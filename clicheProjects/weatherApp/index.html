@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="./cloudy.png">
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+  </head>
+  <body>
+    <div class="switchBtn">
+      <p id="celsius">°C</p>
+      <button id="celToFahr">⇄</button>
+      <p id="fahrenheit">°F</p>
+    </div>
+    <h1>Weather App 🌦️</h1>
+    <div class="searchBarGroup">
+      <input type="search" placeholder="Enter your location" id="searchBar" name="searchBar">
+      <button onclick="getWeather()" id="submitSearch">Search</button>
+    </div>
+    <table>
+        <caption>- -</caption>
+     
+      <thead>
+      <tr>
+        <th>Location</th>
+        <th>Local Time</th>
+        <th>Temperature</th>
+        <th>Feels Like</th>
+        <th>Condition</th>
+      </tr>
+      </thead>
+      <tbody>
+        <tr class="forecastDetails"></tr>
+      </tbody>
+    </table>
+  </body>
+</html>
